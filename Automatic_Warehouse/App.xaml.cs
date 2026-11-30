@@ -1,4 +1,5 @@
-﻿using Prism.Ioc;
+﻿using Automatic_Warehouse.Views;
+using Prism.Ioc;
 using Prism.Unity;
 using System.Configuration;
 using System.Data;
@@ -13,7 +14,7 @@ namespace Automatic_Warehouse
     {
         protected override Window CreateShell()
         {
-            return null;
+            return Container.Resolve<MainView>();
         }
 
         protected override void RegisterTypes(IContainerRegistry containerRegistry)
