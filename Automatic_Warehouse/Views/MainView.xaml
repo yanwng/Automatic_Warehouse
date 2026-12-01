@@ -5,6 +5,9 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Automatic_Warehouse.Views"
         mc:Ignorable="d"
+        xmlns:p="http://prismlibrary.com/"
+        WindowStartupLocation="CenterScreen"
+        p:ViewModelLocator.AutoWireViewModel="True"
         Title="{Binding Title}" Height="900" Width="1500">
 
     <Window.Resources>
@@ -70,11 +73,16 @@
                 <!-- 菜单按钮 -->
                 <StackPanel Grid.Row="1" Margin="12,0">
                     <!-- 当前选中项 -->
-                    <RadioButton GroupName="Menu" IsChecked="True" Style="{StaticResource MenuRadioStyle}" Content="库位管理" Margin="0,0,0,6"/>
-                    <RadioButton GroupName="Menu" Style="{StaticResource MenuRadioStyle}" Content="操作台" Margin="0,0,0,6"/>
-                    <RadioButton GroupName="Menu" Style="{StaticResource MenuRadioStyle}" Content="统计图表" Margin="0,0,0,6"/>
-                    <RadioButton GroupName="Menu" Style="{StaticResource MenuRadioStyle}" Content="通讯IO" Margin="0,0,0,6"/>
-                    <RadioButton GroupName="Menu" Style="{StaticResource MenuRadioStyle}" Content="系统设置" Margin="0,0,0,6"/>
+                    <RadioButton GroupName="Menu" IsChecked="True" Style="{StaticResource MenuRadioStyle}" Content="库位管理" Margin="0,0,0,6" 
+                                 Command="{Binding Navigate}" CommandParameter="WarehouseView"/>
+                    <RadioButton GroupName="Menu" Style="{StaticResource MenuRadioStyle}" Content="操作台" Margin="0,0,0,6"
+                                 Command="{Binding Navigate}" CommandParameter="OperationView"/>
+                    <RadioButton GroupName="Menu" Style="{StaticResource MenuRadioStyle}" Content="统计图表" Margin="0,0,0,6"
+                                 Command="{Binding Navigate}" CommandParameter="StatisticalChartView"/>
+                    <RadioButton GroupName="Menu" Style="{StaticResource MenuRadioStyle}" Content="通讯IO" Margin="0,0,0,6"
+                                 Command="{Binding Navigate}" CommandParameter="CommunicationView"/>
+                    <RadioButton GroupName="Menu" Style="{StaticResource MenuRadioStyle}" Content="系统设置" Margin="0,0,0,6"
+                                 Command="{Binding Navigate}" CommandParameter="SettingsView"/>
                 </StackPanel>
 
                 <!-- 底部用户区 -->
@@ -121,8 +129,8 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <StackPanel Grid.Column="0">
-                        <TextBlock Text="手动操作台" Foreground="#F0F4FF" FontSize="20" FontWeight="Bold"/>
-                        <TextBlock Text="选择库位或设备执行手动指令" Foreground="#8B9BCC" FontSize="12" Margin="0,4,0,0"/>
+                        <TextBlock Text="{Binding FunctionInfo.Title}" Foreground="#F0F4FF" FontSize="20" FontWeight="Bold"/>
+                        <TextBlock Text="{Binding FunctionInfo.Description}" Foreground="#8B9BCC" FontSize="12" Margin="0,4,0,0"/>
                     </StackPanel>
                     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                         <Border Background="#1C253C" CornerRadius="16" Padding="12,6" BorderBrush="#30426B" BorderThickness="1" Margin="0,0,12,0">
@@ -135,10 +143,14 @@
                     </StackPanel>
                 </Grid>
 
-                <!-- 功能区：左库位操作 + 右设备控制 -->
+                <!-- 功能区-->
                 <Grid Grid.Row="1">
-                    
-                 </Grid>
+                    <Border Background="Red" Padding="10" CornerRadius="17" >
+
+                        <ContentControl  p:RegionManager.RegionName="MainRegion"/>
+                        
+                    </Border>
+                </Grid>
 
                 <!-- 底部操作日志 -->
                 <Border Grid.Row="2" Background="#121B2D" CornerRadius="12" BorderBrush="#2B3A5E" BorderThickness="1" 

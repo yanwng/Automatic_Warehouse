@@ -1,4 +1,6 @@
-﻿using System;
+﻿using Automatic_Warehouse.Views.Region;
+using Prism.Navigation.Regions;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -19,9 +21,14 @@ namespace Automatic_Warehouse.Views
     /// </summary>
     public partial class MainView : Window
     {
-        public MainView()
+        public MainView(IRegionManager regionManager)
         {
             InitializeComponent();
+            RegionManager.SetRegionManager(this, regionManager);
+            RegionManager.UpdateRegions();
+            //初始化
+            regionManager.RequestNavigate("MainRegion", "WarehouseView");
         }
+
     }
 }
