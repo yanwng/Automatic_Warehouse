@@ -8,9 +8,11 @@
         xmlns:p="http://prismlibrary.com/"
         WindowStartupLocation="CenterScreen"
         p:ViewModelLocator.AutoWireViewModel="True"
+       
         Title="{Binding Title}" Height="900" Width="1500">
 
     <Window.Resources>
+        
         <!-- 左侧菜单 RadioButton 样式 -->
         <Style x:Key="MenuRadioStyle" TargetType="RadioButton">
             <Setter Property="Foreground" Value="#8B9BCC"/>
@@ -145,9 +147,9 @@
 
                 <!-- 功能区-->
                 <Grid Grid.Row="1">
-                    <Border Background="Red" Padding="10" CornerRadius="17" >
+                    <Border Background="#6D7FAA" Padding="10" CornerRadius="17" >
 
-                        <ContentControl  p:RegionManager.RegionName="MainRegion"/>
+                        <ContentControl  p:RegionManager.RegionName="MainRegion" Focusable="False"/>
                         
                     </Border>
                 </Grid>

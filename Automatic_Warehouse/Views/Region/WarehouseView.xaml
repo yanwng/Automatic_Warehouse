@@ -7,6 +7,7 @@
              xmlns:p="http://prismlibrary.com/"
              p:ViewModelLocator.AutoWireViewModel="True"
              mc:Ignorable="d" 
+             xmlns:cc="clr-namespace:Automatic_Warehouse.CustomControl"
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid >
         <Grid.ColumnDefinitions>
@@ -17,64 +18,117 @@
             <ScrollViewer  VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled">
 
 
-                <UniformGrid Columns="8">
+                <UniformGrid Columns="6">
 
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    <Rectangle Width="100" Height="100" Fill="Beige" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    
-
-
-
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
+                   
 
                 </UniformGrid>
             </ScrollViewer>
