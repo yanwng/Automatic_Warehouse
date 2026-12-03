@@ -1,4 +1,7 @@
-﻿using System;
+﻿using Automatic_Warehouse.AuxiliaryClass;
+using Automatic_Warehouse.Models;
+using Prism.Events;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -20,12 +23,12 @@ namespace Automatic_Warehouse.CustomControl
     /// </summary>
     public partial class WarehouseCell : UserControl
     {
-        public WarehouseCell()
+        private IEventAggregator _eventAggregator;
+        public WarehouseCell(IEventAggregator eventAggregator)
         {
             InitializeComponent();
+            _eventAggregator = eventAggregator;
         }
-
-
 
 
         /// <summary>
@@ -33,31 +36,14 @@ namespace Automatic_Warehouse.CustomControl
         /// 1-使用中
         /// 2-禁用
         /// </summary>
-        public int State
-        {
-            get { return (int)GetValue(StateProperty); }
-            set { SetValue(StateProperty, value); }
-        }
-
-        // Using a DependencyProperty as the backing store for State.  This enables animation, styling, binding, etc...
-        public static readonly DependencyProperty StateProperty =
-            DependencyProperty.Register(nameof(State), typeof(int), typeof(WarehouseCell), new PropertyMetadata(0));
-
-
-
-        public bool IsSelected
-        {
-            get { return (bool)GetValue(IsSelectedProperty); }
-            set { SetValue(IsSelectedProperty, value); }
-        }
-
-        // Using a DependencyProperty as the backing store for IsSelected.  This enables animation, styling, binding, etc...
-        public static readonly DependencyProperty IsSelectedProperty =
-            DependencyProperty.Register(nameof(IsSelected), typeof(bool), typeof(WarehouseCell), new PropertyMetadata(false));
-
         private void SelecteCell(object sender, MouseButtonEventArgs e)
         {
-            IsSelected = !IsSelected;
+            ((CellDetail)DataContext).IsSelected = !((CellDetail)DataContext).IsSelected;
+            _eventAggregator.GetEvent<ClickCellEvent>().Publish((CellDetail)DataContext);
         }
+
+
+
+
     }
 }

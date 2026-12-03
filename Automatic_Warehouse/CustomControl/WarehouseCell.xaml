@@ -8,7 +8,8 @@
              xmlns:cv="clr-namespace:Automatic_Warehouse.AuxiliaryClass.Converters"
              Width="100" Height="60"
              x:Name="root"
-             MouseDoubleClick="SelecteCell"
+             MouseLeftButtonDown="SelecteCell"
+             Foreground="White"
              >
     <UserControl.Resources>
         <cv:StateConverter x:Key="stateCv"/>
@@ -17,7 +18,7 @@
 
 
 
-    <Border Background="{Binding ElementName=root, Path=IsSelected, Converter={StaticResource SelectCv}}" 
+    <Border Background="{Binding IsSelected, Converter={StaticResource SelectCv}}" 
             Width="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=UserControl}, Path=Width}"
             Height="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=UserControl}, Path=Height}"
             CornerRadius="10"
@@ -30,7 +31,7 @@
                     <RowDefinition/>
                 </Grid.RowDefinitions>
                 <Border Grid.RowSpan="2" 
-                    Background="{Binding ElementName=root, Path=State, Converter={StaticResource stateCv}}" 
+                    Background="{Binding State, Converter={StaticResource stateCv}}" 
                     CornerRadius="9"   
         >
                     <Border.Effect>
@@ -38,8 +39,12 @@
                     </Border.Effect>
                 </Border>
                 <!--仓库编号-->
-                <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center">A-1</TextBlock>
-                <TextBlock Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center">已入库</TextBlock>
+            <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Text="{Binding SerialName}" 
+                     
+                       FontSize="22"></TextBlock>
+            <TextBlock Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Run Text="{Binding Path=Duration}"/>时
+            </TextBlock>
             </Grid>
         </Border>
     

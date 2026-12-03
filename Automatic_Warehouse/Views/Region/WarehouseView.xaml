@@ -7,8 +7,31 @@
              xmlns:p="http://prismlibrary.com/"
              p:ViewModelLocator.AutoWireViewModel="True"
              mc:Ignorable="d" 
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
              xmlns:cc="clr-namespace:Automatic_Warehouse.CustomControl"
-             d:DesignHeight="450" d:DesignWidth="800">
+             xmlns:cv="clr-namespace:Automatic_Warehouse.AuxiliaryClass.Converters"
+             
+             d:DesignHeight="450" d:DesignWidth="800"
+             >
+
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Loaded">
+            <p:InvokeCommandAction Command="{Binding InitCell}" CommandParameter="{Binding ElementName=uniformGrid}"/>
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
+
+
+    <UserControl.Resources>
+        <cv:TimeToStringConverter x:Key="timeCv"/>
+        <cv:StateToStringConverter x:Key="stateCv"/>
+
+        <Style x:Key="blockStyle" TargetType="TextBlock">
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="Margin" Value="0,5" />
+        </Style>
+
+    </UserControl.Resources>
     <Grid >
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="10*"/>
@@ -18,130 +41,54 @@
             <ScrollViewer  VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled">
 
 
-                <UniformGrid Columns="6">
-
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                    <cc:WarehouseCell Margin="0,5" State="0" IsSelected="True"/>
-                   
-
+                <UniformGrid Columns="6" x:Name="uniformGrid" >
+                    
                 </UniformGrid>
             </ScrollViewer>
         </Border>
 
-        <Border Grid.Column="1" Padding="5">
+        <Border Grid.Column="1" Padding="5,10">
 
             <StackPanel>
+                <Button>全选</Button>
+                <Button>清除选择</Button>
                 <Button>启用</Button>
-                <Button>启用</Button>
-                <Button>启用</Button>
-                <Button>启用</Button>
+                <Button>禁用</Button>
+                <!--仓库详细也-->
+                <Border Background="White" CornerRadius="12" Margin="0,30,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="2*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Style="{StaticResource blockStyle}" Text="仓库编号" Grid.Row="0"/>
+                        <TextBlock Style="{StaticResource blockStyle}" Text="仓库状态" Grid.Row="1"/>
+                        <TextBlock Style="{StaticResource blockStyle}" Text="入库时间" Grid.Row="2"/>
+                        <TextBlock Style="{StaticResource blockStyle}" Text="出库时间" Grid.Row="3"/>
+                        <TextBlock Style="{StaticResource blockStyle}" Text="在库时长" Grid.Row="4"/>
+
+
+                        <TextBlock Style="{StaticResource blockStyle}" Text="{Binding ClickInfo.SerialName}" Grid.Row="0" Grid.Column="1"/>
+                        <TextBlock Style="{StaticResource blockStyle}" Text="{Binding ClickInfo.State, Converter={StaticResource stateCv}}" Grid.Row="1" Grid.Column="1"/>
+                        <TextBlock Style="{StaticResource blockStyle}" Text="{Binding ClickInfo.InputTime,Converter={StaticResource timeCv}}" Grid.Row="2" Grid.Column="1"/>
+                        <TextBlock Style="{StaticResource blockStyle}" Text="{Binding ClickInfo.OutputTime,Converter={StaticResource timeCv}}" Grid.Row="3" Grid.Column="1"/>
+                        <TextBlock Style="{StaticResource blockStyle}" Grid.Row="4" Grid.Column="1">
+                             <TextBlock Style="{StaticResource blockStyle}"  Text="{Binding ClickInfo.Duration}" />
+                            <TextBlock Style="{StaticResource blockStyle}"  Text="H" />
+                        </TextBlock>
+
+                    </Grid>
+                </Border>
             </StackPanel>
+
+
         </Border>
 
     </Grid>

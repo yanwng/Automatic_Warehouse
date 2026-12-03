@@ -14,8 +14,4 @@
     <PackageReference Include="S7netplus" Version="0.20.0" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Models\" />
-  </ItemGroup>
-
 </Project>
