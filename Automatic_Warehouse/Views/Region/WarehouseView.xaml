@@ -16,7 +16,8 @@
 
     <i:Interaction.Triggers>
         <i:EventTrigger EventName="Loaded">
-            <p:InvokeCommandAction Command="{Binding InitCell}" CommandParameter="{Binding ElementName=uniformGrid}"/>
+            <p:InvokeCommandAction Command="{Binding InitCell}" 
+                                   CommandParameter="{Binding  Source={x:Reference uniformGrid}}"/>
         </i:EventTrigger>
     </i:Interaction.Triggers>
 
@@ -29,8 +30,33 @@
             <Setter Property="HorizontalAlignment" Value="Center" />
             <Setter Property="FontSize" Value="16" />
             <Setter Property="Margin" Value="0,5" />
+            <Setter Property="Foreground" Value="White" />
         </Style>
 
+        <Style x:Key="buttonStyle" TargetType="Button">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="Margin" Value="5" />
+           
+            <Setter Property="Background"   Value="#8b9bcc" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="#8b9bcc" HorizontalAlignment="Center" VerticalAlignment="Center"  
+                                CornerRadius="12"
+                                Width="100" Height="40">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" TargetName="border"  Value="DeepSkyBlue" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
     </UserControl.Resources>
     <Grid >
         <Grid.ColumnDefinitions>
@@ -50,12 +76,29 @@
         <Border Grid.Column="1" Padding="5,10">
 
             <StackPanel>
-                <Button>全选</Button>
-                <Button>清除选择</Button>
-                <Button>启用</Button>
-                <Button>禁用</Button>
+
+                <Border Background="#30426b" CornerRadius="12">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        
+                        <Button Grid.Row="0" Grid.Column="0" Style="{StaticResource buttonStyle}" Command="{Binding AllSelect}" Margin="5,5,5,0">全选</Button>
+                        <Button Grid.Row="0" Grid.Column="1" Style="{StaticResource buttonStyle}" Command="{Binding ClearSelect}" Margin="5,5,5,0">清除选择</Button>
+                        <Button Grid.Row="1" Grid.Column="0" Style="{StaticResource buttonStyle}" Command="{Binding EnableCell}">启用</Button>
+                        <Button Grid.Row="1" Grid.Column="1" Style="{StaticResource buttonStyle}" Command="{Binding DisableCell}">禁用</Button>
+                    </Grid>
+                </Border>
+                
+                
+                
                 <!--仓库详细也-->
-                <Border Background="White" CornerRadius="12" Margin="0,30,0,0">
+                <Border Background="#30426b" CornerRadius="12" Margin="0,30,0,0">
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="1*" />

@@ -1,4 +1,5 @@
-﻿using Prism.Mvvm;
+﻿using Automatic_Warehouse.AuxiliaryClass;
+using Prism.Mvvm;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,8 +12,8 @@ namespace Automatic_Warehouse.Models
     {
         private int serialName;
         public int SerialName { get { return serialName; } set { SetProperty(ref serialName, value); } }
-        private int state;
-        public int State { get { return state; } set { SetProperty(ref state, value); } }
+        private StateEnum state;
+        public StateEnum State { get { return state; } set { SetProperty(ref state, value); } }
         private DateTime inputTime;
         public DateTime InputTime { get { return inputTime; } set { SetProperty(ref inputTime, value); } }
         private DateTime outputTime;

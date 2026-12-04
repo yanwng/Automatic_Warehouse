@@ -8,7 +8,115 @@
              xmlns:p="http://prismlibrary.com/"
              p:ViewModelLocator.AutoWireViewModel="True"
              d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
-        <TextBlock FontSize="50">操作界面</TextBlock>     
-    </Grid>
+
+    <UserControl.Resources>
+        <Style TargetType="GroupBox">
+            <Setter Property="Margin" Value="5,0" />
+        </Style>
+        <Style TargetType="TextBlock">
+            <Setter Property="HorizontalAlignment" Value="Center" />
+        </Style>
+    </UserControl.Resources>
+
+    <Border>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <GroupBox Header="拉带" FontSize="22">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="3*"/>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="进料拉带1"/>
+
+                    <Button Grid.Row="0" Grid.Column="1" Content="运行"/>
+                    <Button Grid.Row="0" Grid.Column="2" Content="停止"/>
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="进料拉带2"/>
+
+                    <Button Grid.Row="1" Grid.Column="1" Content="运行"/>
+                    <Button Grid.Row="1" Grid.Column="2" Content="停止"/>
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="出料拉带2"/>
+
+                    <Button Grid.Row="2" Grid.Column="1" Content="运行"/>
+                    <Button Grid.Row="2" Grid.Column="2" Content="停止"/>
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="出料拉带2"/>
+
+                    <Button Grid.Row="3" Grid.Column="1" Content="运行"/>
+                    <Button Grid.Row="3" Grid.Column="2" Content="停止"/>
+
+                </Grid>
+            </GroupBox>
+
+            <GroupBox  Grid.Column="1" Header="气缸" FontSize="22">
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="3*"/>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="左接料气缸"/>
+
+                    <Button Grid.Row="0" Grid.Column="1" Content="伸出"/>
+                    <Button Grid.Row="0" Grid.Column="2" Content="缩回"/>
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="顶升气缸"/>
+
+                    <Button Grid.Row="1" Grid.Column="1" Content="伸出"/>
+                    <Button Grid.Row="1" Grid.Column="2" Content="缩回"/>
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="右接料气缸"/>
+
+                    <Button Grid.Row="2" Grid.Column="1" Content="伸出"/>
+                    <Button Grid.Row="2" Grid.Column="2" Content="缩回"/>
+
+                </Grid>
+
+            </GroupBox>
+
+            <GroupBox Grid.Column="2" Header="提升机" FontSize="22">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Button Grid.Row="0" Grid.Column="1" Content="上升"/>
+                    <Button Grid.Row="1" Grid.Column="0" Content="左移"/>
+                    <Button Grid.Row="1" Grid.Column="1" Content="回原"/>
+                    <Button Grid.Row="1" Grid.Column="2" Content="右移"/>
+                    <Button Grid.Row="2" Grid.Column="1" Content="下降"/>
+
+                </Grid>
+            </GroupBox>
+        </Grid>
+    </Border>
 </UserControl>

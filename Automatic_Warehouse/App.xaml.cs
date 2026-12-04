@@ -1,10 +1,16 @@
-﻿using Automatic_Warehouse.Views;
+﻿using Automatic_Warehouse.AuxiliaryClass;
+using Automatic_Warehouse.CustomControl;
+using Automatic_Warehouse.Models;
+using Automatic_Warehouse.Views;
 using Automatic_Warehouse.Views.Region;
 using Prism.Ioc;
 using Prism.Unity;
+using System;
+using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Windows;
+using System.Windows.Controls.Primitives;
 
 namespace Automatic_Warehouse
 {
@@ -26,6 +32,17 @@ namespace Automatic_Warehouse
             containerRegistry.RegisterForNavigation<StatisticalChartView>(); //统计图表界面
             containerRegistry.RegisterForNavigation<CommunicationView>(); //通讯IO
             containerRegistry.RegisterForNavigation<SettingsView>(); //设置
+
+            Dictionary<int, CellDetail> cells = new Dictionary<int, CellDetail>();
+            for (int i = 1; i <= 54; i++)
+            {
+                //后期本地存储，读取PLC
+                CellDetail cellDetail = new CellDetail() { SerialName = i, State = StateEnum.Full, IsSelected = false, Duration = 0, InputTime = DateTime.Now };
+                cells.Add(i, cellDetail);
+            }
+
+            //注册实体对象
+            containerRegistry.RegisterInstance(cells);
            
         }
     }

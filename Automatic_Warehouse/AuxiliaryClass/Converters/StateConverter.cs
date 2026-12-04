@@ -17,12 +17,13 @@ namespace Automatic_Warehouse.AuxiliaryClass.Converters
         /// 2-禁用
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            int state = (int)value;
+            StateEnum state = (StateEnum)value;
             switch (state)
             {
-                case 0: return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#8b9bcc"));
-                case 1: return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#30426b"));
-                case 2: return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#9B2423"));
+                case StateEnum.Empty: return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#8b9bcc"));
+                case StateEnum.Full: return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#30426b"));
+                case StateEnum.EmptyDis: 
+                case StateEnum.FullDis: return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#9B2423"));
                 default: return null;
             }
         }

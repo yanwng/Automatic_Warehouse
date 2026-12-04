@@ -13,12 +13,13 @@ namespace Automatic_Warehouse.AuxiliaryClass.Converters
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            int state = (int)value;
+            StateEnum state = (StateEnum)value;
             switch (state)
             {
-                case 0: return "空闲中";
-                case 1: return "使用中";
-                case 2: return "禁用中";
+                case StateEnum.Empty: return "空闲中";
+                case StateEnum.Full: return "使用中";
+                case StateEnum.EmptyDis: return "无料禁用中";
+                case StateEnum.FullDis: return "有料禁用中";
                 default: return "Error";
             }
 

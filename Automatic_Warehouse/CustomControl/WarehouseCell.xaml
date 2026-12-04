@@ -18,34 +18,45 @@
 
 
 
+
     <Border Background="{Binding IsSelected, Converter={StaticResource SelectCv}}" 
             Width="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=UserControl}, Path=Width}"
             Height="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=UserControl}, Path=Height}"
             CornerRadius="10"
-            Padding="3"
+            Padding="3" 
             >
-
-            <Grid>
-                <Grid.RowDefinitions>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                </Grid.RowDefinitions>
-                <Border Grid.RowSpan="2" 
+        <Border.Style>
+            <Style TargetType="Border">
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="BorderBrush" Value="Red" />
+                        <Setter Property="BorderThickness"   Value="3" />
+                        <Setter Property="Padding"   Value="0" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+        </Border.Style>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <Border Grid.RowSpan="2" 
                     Background="{Binding State, Converter={StaticResource stateCv}}" 
                     CornerRadius="9"   
         >
-                    <Border.Effect>
-                        <DropShadowEffect Color="#8b9bcc" ShadowDepth="0"  Opacity="0.8"/>
-                    </Border.Effect>
-                </Border>
-                <!--仓库编号-->
+                <Border.Effect>
+                    <DropShadowEffect Color="#8b9bcc" ShadowDepth="0"  Opacity="0.8"/>
+                </Border.Effect>
+            </Border>
+            <!--仓库编号-->
             <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Text="{Binding SerialName}" 
                      
                        FontSize="22"></TextBlock>
             <TextBlock Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center">
                 <Run Text="{Binding Path=Duration}"/>时
             </TextBlock>
-            </Grid>
-        </Border>
-    
+        </Grid>
+    </Border>
+
 </UserControl>
