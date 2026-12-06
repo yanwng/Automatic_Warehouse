@@ -42,23 +42,47 @@
 
                     <TextBlock Grid.Row="0" Grid.Column="0" Text="进料拉带1"/>
 
-                    <Button Grid.Row="0" Grid.Column="1" Content="运行"/>
-                    <Button Grid.Row="0" Grid.Column="2" Content="停止"/>
+                    <Button Grid.Row="0" Grid.Column="1" Content="运行"
+                            Command="{Binding WriteExecuteCoil}"
+                            CommandParameter="M10.0"
+                            />
+                    <Button Grid.Row="0" Grid.Column="2" Content="停止"
+                            Command="{Binding WriteResetCoil}"
+                            CommandParameter="M10.0"
+                            />
 
                     <TextBlock Grid.Row="1" Grid.Column="0" Text="进料拉带2"/>
 
-                    <Button Grid.Row="1" Grid.Column="1" Content="运行"/>
-                    <Button Grid.Row="1" Grid.Column="2" Content="停止"/>
+                    <Button Grid.Row="1" Grid.Column="1" Content="运行"
+                            Command="{Binding WriteExecuteCoil}"
+                            CommandParameter="M10.1"
+                            />
+                    <Button Grid.Row="1" Grid.Column="2" Content="停止"
+                            Command="{Binding WriteResetCoil}"
+                            CommandParameter="M10.1"
+                            />
 
-                    <TextBlock Grid.Row="2" Grid.Column="0" Text="出料拉带2"/>
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="出料拉带1"/>
 
-                    <Button Grid.Row="2" Grid.Column="1" Content="运行"/>
-                    <Button Grid.Row="2" Grid.Column="2" Content="停止"/>
+                    <Button Grid.Row="2" Grid.Column="1" Content="运行"
+                            Command="{Binding WriteExecuteCoil}"
+                            CommandParameter="M10.5"
+                            />
+                    <Button Grid.Row="2" Grid.Column="2" Content="停止"
+                            Command="{Binding WriteResetCoil}"
+                            CommandParameter="M10.5"
+                            />
 
                     <TextBlock Grid.Row="3" Grid.Column="0" Text="出料拉带2"/>
 
-                    <Button Grid.Row="3" Grid.Column="1" Content="运行"/>
-                    <Button Grid.Row="3" Grid.Column="2" Content="停止"/>
+                    <Button Grid.Row="3" Grid.Column="1" Content="运行"
+                            Command="{Binding WriteExecuteCoil}"
+                            CommandParameter="M10.6"
+                            />
+                    <Button Grid.Row="3" Grid.Column="2" Content="停止"
+                            Command="{Binding WriteResetCoil}"
+                            CommandParameter="M10.6"
+                            />
 
                 </Grid>
             </GroupBox>
@@ -79,18 +103,36 @@
 
                     <TextBlock Grid.Row="0" Grid.Column="0" Text="左接料气缸"/>
 
-                    <Button Grid.Row="0" Grid.Column="1" Content="伸出"/>
-                    <Button Grid.Row="0" Grid.Column="2" Content="缩回"/>
+                    <Button Grid.Row="0" Grid.Column="1" Content="伸出"
+                            Command="{Binding WriteExecuteCoil}"
+                            CommandParameter="M10.2"
+                            />
+                    <Button Grid.Row="0" Grid.Column="2" Content="缩回"
+                            Command="{Binding WriteResetCoil}"
+                            CommandParameter="M10.2"
+                            />
 
                     <TextBlock Grid.Row="1" Grid.Column="0" Text="顶升气缸"/>
 
-                    <Button Grid.Row="1" Grid.Column="1" Content="伸出"/>
-                    <Button Grid.Row="1" Grid.Column="2" Content="缩回"/>
+                    <Button Grid.Row="1" Grid.Column="1" Content="伸出"
+                            Command="{Binding WriteExecuteCoil}"
+                            CommandParameter="M10.4"
+                            />
+                    <Button Grid.Row="1" Grid.Column="2" Content="缩回"
+                            Command="{Binding WriteResetCoil}"
+                            CommandParameter="M10.4"
+                            />
 
                     <TextBlock Grid.Row="2" Grid.Column="0" Text="右接料气缸"/>
 
-                    <Button Grid.Row="2" Grid.Column="1" Content="伸出"/>
-                    <Button Grid.Row="2" Grid.Column="2" Content="缩回"/>
+                    <Button Grid.Row="2" Grid.Column="1" Content="伸出"
+                            Command="{Binding WriteExecuteCoil}"
+                            CommandParameter="M10.3"
+                            />
+                    <Button Grid.Row="2" Grid.Column="2" Content="缩回"
+                            Command="{Binding WriteResetCoil}"
+                            CommandParameter="M10.3"
+                            />
 
                 </Grid>
 
@@ -109,11 +151,11 @@
                         <RowDefinition Height="auto"/>
                     </Grid.RowDefinitions>
 
-                    <Button Grid.Row="0" Grid.Column="1" Content="上升"/>
-                    <Button Grid.Row="1" Grid.Column="0" Content="左移"/>
-                    <Button Grid.Row="1" Grid.Column="1" Content="回原"/>
-                    <Button Grid.Row="1" Grid.Column="2" Content="右移"/>
-                    <Button Grid.Row="2" Grid.Column="1" Content="下降"/>
+                    <Button Grid.Row="0" Grid.Column="1" Content="上升" Command="{Binding Move}" CommandParameter="上"/>
+                    <Button Grid.Row="1" Grid.Column="0" Content="左移" Command="{Binding Move}" CommandParameter="左"/>
+                    <Button Grid.Row="1" Grid.Column="1" Content="回原" Command="{Binding Move}" CommandParameter="回原"/>
+                    <Button Grid.Row="1" Grid.Column="2" Content="右移" Command="{Binding Move}" CommandParameter="右"/>
+                    <Button Grid.Row="2" Grid.Column="1" Content="下降" Command="{Binding Move}" CommandParameter="下"/>
 
                 </Grid>
             </GroupBox>

@@ -5,6 +5,7 @@ using Automatic_Warehouse.Views;
 using Automatic_Warehouse.Views.Region;
 using Prism.Ioc;
 using Prism.Unity;
+using S7.Net;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -43,6 +44,11 @@ namespace Automatic_Warehouse
 
             //注册实体对象
             containerRegistry.RegisterInstance(cells);
+
+            //注册PLC通讯
+            Plc plc = new Plc(CpuType.S71500, "192.168.10.10", 0, 1);
+            plc.Open();
+            containerRegistry.RegisterInstance(plc);
            
         }
     }
