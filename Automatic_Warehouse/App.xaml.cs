@@ -38,7 +38,7 @@ namespace Automatic_Warehouse
             for (int i = 1; i <= 54; i++)
             {
                 //后期本地存储，读取PLC
-                CellDetail cellDetail = new CellDetail() { SerialName = i, State = StateEnum.Full, IsSelected = false, Duration = 0, InputTime = DateTime.Now };
+                CellDetail cellDetail = new CellDetail() { SerialName = i, State = StateEnum.Empty, IsSelected = false, Duration = 0, InputTime = DateTime.Now };
                 cells.Add(i, cellDetail);
             }
 

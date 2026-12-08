@@ -8,9 +8,15 @@
         xmlns:p="http://prismlibrary.com/"
         WindowStartupLocation="CenterScreen"
         p:ViewModelLocator.AutoWireViewModel="True"
-       
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"   
         Title="{Binding Title}" Height="900" Width="1500">
 
+    <i:Interaction.Triggers>
+        <i:EventTrigger>
+            <p:InvokeCommandAction Command="{Binding PlcCommunicationInit}"/>
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
+    
     <Window.Resources>
         
         <!-- 左侧菜单 RadioButton 样式 -->
