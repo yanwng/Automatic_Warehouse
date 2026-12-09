@@ -20,12 +20,20 @@ namespace Automatic_Warehouse.ViewModels
         private IRegionManager _regionManager;
         private IEventAggregator _eventAggregator;
 
+        public bool AllowInput { get; set; } = false;
+        public bool AllowOutput { get; set; } = false;
+
         private Plc _plc;
         private Dictionary<int, CellDetail> _cells;
         public string Title { get; set; } = "自动仓储";
         public string FunctionTitle { get; set; } = "自动仓储";
 
         public FuncInfo FunctionInfo { get; set; }
+
+
+        public Queue<CellDetail> OutQueue { get; set; } = new Queue<CellDetail>();
+        public Queue<CellDetail> InputQueue { get; set; } = new Queue<CellDetail>();
+
 
         #endregion
 
@@ -35,7 +43,7 @@ namespace Automatic_Warehouse.ViewModels
         #endregion
 
 
-        public MainViewModel(IRegionManager regionManager, IEventAggregator eventAggregator,Plc plc, Dictionary<int, CellDetail> cells)
+        public MainViewModel(IRegionManager regionManager, IEventAggregator eventAggregator, Plc plc, Dictionary<int, CellDetail> cells)
         {
             //依赖注入
             _regionManager = regionManager;
@@ -48,10 +56,33 @@ namespace Automatic_Warehouse.ViewModels
             PlcCommunicationInit = new DelegateCommand(PlcCommunicationInit_Method);
 
 
-            eventAggregator.GetEvent<FunctionTitleEvent>().Subscribe(ChangeFuncInfo, ThreadOption.UIThread);
+            _eventAggregator.GetEvent<FunctionTitleEvent>().Subscribe(ChangeFuncInfo, ThreadOption.UIThread);
+            _eventAggregator.GetEvent<OutQueueEvent>().Subscribe(UpdataOutQueue);
+            _eventAggregator.GetEvent<InputQueueEvent>().Subscribe(UpdataInputQueue);
+            _eventAggregator.GetEvent<InOutStateEvent>().Subscribe(UpdataInOutState);
 
             //初始化
             FunctionInfo = new FuncInfo { Title = "", Description = "" };
+        }
+
+        private void UpdataInOutState(bool[] states)
+        {
+            AllowInput = states[0];
+            AllowOutput = states[1];
+        }
+
+        private void UpdataInputQueue(Queue<CellDetail> queue)
+        {
+            InputQueue = queue;
+        }
+
+        /// <summary>
+        /// 更新需要出站队列
+        /// </summary>
+        /// <param name="queue">选择需要出站的队列</param>
+        private void UpdataOutQueue(Queue<CellDetail> queue)
+        {
+            OutQueue = queue;
         }
 
 
@@ -76,42 +107,59 @@ namespace Automatic_Warehouse.ViewModels
         {
             Task.Run(async () =>
             {
-                await Task.Delay(1000);
                 while (true)
                 {
-                   bool isNeedSetPlace = (bool)_plc.Read("M30.0");
-                   bool isNeedGetPlace = (bool)_plc.Read("M30.1");
+                    await Task.Delay(200);
+                    bool isNeedSetPlace = (bool)_plc.Read("M30.0");
+                    bool isNeedGetPlace = (bool)_plc.Read("M30.1");
 
-                    if (isNeedSetPlace)
+                    if (isNeedSetPlace && AllowInput)
                     {
                         try
                         {
+                            CellDetail emptyPalce;
 
-                            CellDetail emptyPalce = _cells.Values.First(cell => cell.State == StateEnum.Empty);
+                            if (InputQueue.Count > 0)
+                            {
+                                emptyPalce = InputQueue.Dequeue();
+                            }
+                            else
+                            {
+                                emptyPalce = _cells.Values.First(cell => cell.State == StateEnum.Empty);
+                            }
+
                             _plc.Write("MD32", emptyPalce.SerialName);
                             _plc.Write("M30.0", false);
-                            _cells.TryGetValue(emptyPalce.SerialName,out CellDetail cell);
+                            _cells.TryGetValue(emptyPalce.SerialName, out CellDetail cell);
                             cell.State = StateEnum.Full;
                             cell.InputTime = DateTime.Now;
                         }
-                        catch (Exception ex) 
+                        catch (Exception ex)
                         {
-                            MessageBox.Show("仓库位已满"); 
+                            MessageBox.Show("仓库位已满");
                         }
-                        
+
                     }
 
-                    if (isNeedGetPlace&&_cells.Values.Where(cell=>cell.State==StateEnum.Full).Count()>3)
+                    if (isNeedGetPlace && AllowOutput && _cells.Values.Where(cell => cell.State == StateEnum.Full).Count() > 0)
                     {
                         try
                         {
+                            CellDetail fullPalce;
+                            if (OutQueue.Count > 0)
+                            {
+                                fullPalce = OutQueue.Dequeue();
+                            }
+                            else
+                            {
 
-                            CellDetail fullPalce = _cells.Values.OrderBy(ce=>ce.InputTime).First(cell => cell.State == StateEnum.Full);
+                                fullPalce = _cells.Values.OrderBy(cell => cell.InputTime).First(cell => cell.State == StateEnum.Full);
+                            }
                             _plc.Write("MD36", fullPalce.SerialName);
                             _plc.Write("M30.1", false);
                             _cells.TryGetValue(fullPalce.SerialName, out CellDetail cell);
                             cell.State = StateEnum.Empty;
-                            
+
                         }
                         catch (Exception ex)
                         {

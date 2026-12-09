@@ -10,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
+using System.Reflection;
 using System.Windows;
 using System.Windows.Controls.Primitives;
 
@@ -46,9 +47,18 @@ namespace Automatic_Warehouse
             containerRegistry.RegisterInstance(cells);
 
             //注册PLC通讯
-            Plc plc = new Plc(CpuType.S71500, "192.168.10.10", 0, 1);
-            plc.Open();
-            containerRegistry.RegisterInstance(plc);
+            try
+            {
+
+                Plc plc = new Plc(CpuType.S71500, "192.168.10.10", 0, 1);
+                plc.Open();
+                containerRegistry.RegisterInstance(plc);
+            }
+            catch (Exception ex) 
+            {
+                MessageBox.Show("下位机未就绪");
+                Environment.Exit(0);
+            }
            
         }
     }

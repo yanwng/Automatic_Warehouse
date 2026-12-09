@@ -24,6 +24,10 @@ namespace Automatic_Warehouse.ViewModels.Region
         private IEventAggregator _eventAggregator;
         private IContainerProvider _containerProvider;
 
+        private bool allowInput = false;
+        public bool AllowInput { get { return allowInput; } set { SetProperty(ref allowInput, value); } } 
+        public bool allowOutput = false;
+        public bool AllowOutput { get { return allowOutput; } set { SetProperty(ref allowOutput, value); } }
         public FuncInfo FunctionInfo { get; set; }
 
         private CellDetail clickInfo;
@@ -31,6 +35,9 @@ namespace Automatic_Warehouse.ViewModels.Region
 
         //后期读取PLC状态或读取本地存储文件
         Dictionary<int, CellDetail> cells;
+
+        public Queue<CellDetail> OutQueue { get; set; } = new Queue<CellDetail>();
+        public Queue<CellDetail> InputQueue { get; set; } = new Queue<CellDetail>();
 
         #endregion
 
@@ -40,6 +47,10 @@ namespace Automatic_Warehouse.ViewModels.Region
         public DelegateCommand ClearSelect { get; set; }
         public DelegateCommand EnableCell { get; set; }
         public DelegateCommand DisableCell { get; set; }
+        public DelegateCommand UpdataInputQueue { get; set; }
+        public DelegateCommand UpdataOutQueue { get; set; }
+        public DelegateCommand UpdataAllowInput { get; set; }
+        public DelegateCommand UpdataAllowOutput { get; set; }
 
         #endregion
 
@@ -57,13 +68,17 @@ namespace Automatic_Warehouse.ViewModels.Region
             ClearSelect = new DelegateCommand(ClearSelect_Method);
             EnableCell = new DelegateCommand(EnableCell_Method);
             DisableCell = new DelegateCommand(DisableCell_Method);
+            UpdataInputQueue = new DelegateCommand(UpdataInputQueue_Method);
+            UpdataOutQueue = new DelegateCommand(UpdataOutQueue_Method);
+            UpdataAllowInput = new DelegateCommand(UpdataAllowInput_Method);
+            UpdataAllowOutput = new DelegateCommand(UpdataAllowOutput_Method);
 
             //初始化
             FunctionInfo = new FuncInfo() { Title = "库位管理", Description = "出入库管理，操作库位状态" };
             _eventAggregator.GetEvent<ClickCellEvent>().Subscribe(UpdataSelectCellDetail_Method, ThreadOption.UIThread);
         }
 
-
+        
 
         private void UpdataSelectCellDetail_Method(CellDetail cellDetail)
         {
@@ -71,6 +86,44 @@ namespace Automatic_Warehouse.ViewModels.Region
         }
 
         #region 命令执行方法
+
+        private void UpdataAllowOutput_Method()
+        {
+            AllowOutput = !AllowOutput;
+            _eventAggregator.GetEvent<InOutStateEvent>().Publish(new[] { AllowInput, AllowOutput });
+        }
+
+        private void UpdataAllowInput_Method()
+        {
+            AllowInput = !AllowInput;
+            _eventAggregator.GetEvent<InOutStateEvent>().Publish(new[] { AllowInput, AllowOutput });
+        }
+
+        private void UpdataOutQueue_Method()
+        {
+            foreach (CellDetail cell in cells.Values)
+            {
+                if (cell.IsSelected && cell.State == StateEnum.Full && !OutQueue.Contains(cell))
+                {
+                    OutQueue.Enqueue(cell);
+                }
+                cell.IsSelected = false;
+            }
+            _eventAggregator.GetEvent<OutQueueEvent>().Publish(OutQueue);
+        }
+
+        private void UpdataInputQueue_Method()
+        {
+            foreach (CellDetail cell in cells.Values)
+            {
+                if (cell.IsSelected && cell.State == StateEnum.Empty && !InputQueue.Contains(cell))
+                {
+                    InputQueue.Enqueue(cell);
+                }
+                cell.IsSelected = false;
+            }
+            _eventAggregator.GetEvent<InputQueueEvent>().Publish(InputQueue);
+        }
 
         private void InitCell_Method(UniformGrid uniformGrid)
         {
