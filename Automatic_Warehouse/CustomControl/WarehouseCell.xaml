@@ -54,7 +54,7 @@
                      
                        FontSize="22"></TextBlock>
             <TextBlock Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center">
-                <Run Text="{Binding Path=Duration}"/>时
+                <Run Text="{Binding Path=Duration,StringFormat=F2}"/>分
             </TextBlock>
         </Grid>
     </Border>

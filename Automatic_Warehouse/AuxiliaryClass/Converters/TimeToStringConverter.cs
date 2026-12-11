@@ -15,7 +15,7 @@ namespace Automatic_Warehouse.AuxiliaryClass.Converters
             DateTime time = (DateTime)value;
             if (time.Year == 1)
                 return "-";
-            return time.ToString("yyyy-MM-dd HH:ss:mm");
+            return time.ToString("yyyy-MM-dd HH:mm:ss");
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)

@@ -11,6 +11,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Threading;
 
 namespace Automatic_Warehouse.ViewModels
 {
@@ -121,7 +122,19 @@ namespace Automatic_Warehouse.ViewModels
 
                             if (InputQueue.Count > 0)
                             {
-                                emptyPalce = InputQueue.Dequeue();
+                                try
+                                {
+
+                                while (true)
+                                {
+                                    emptyPalce = InputQueue.Dequeue();
+                                    if (emptyPalce.State == StateEnum.Empty)
+                                        break;
+                                }
+                                }catch(Exception ex)
+                                {
+                                    continue;
+                                }
                             }
                             else
                             {
@@ -140,15 +153,28 @@ namespace Automatic_Warehouse.ViewModels
                         }
 
                     }
-
-                    if (isNeedGetPlace && AllowOutput && _cells.Values.Where(cell => cell.State == StateEnum.Full).Count() > 0)
+                    try
                     {
-                        try
+                        if (isNeedGetPlace && AllowOutput && _cells.Values.Where(cell => cell.State == StateEnum.Full).Count() > 0)
                         {
+
                             CellDetail fullPalce;
                             if (OutQueue.Count > 0)
                             {
-                                fullPalce = OutQueue.Dequeue();
+                                try
+                                {
+
+                                    while (true)
+                                    {
+                                        fullPalce = OutQueue.Dequeue();
+                                        if (fullPalce.State == StateEnum.Full)
+                                            break;
+                                    }
+                                }
+                                catch (Exception ex)
+                                {
+                                    continue;
+                                }
                             }
                             else
                             {
@@ -161,16 +187,34 @@ namespace Automatic_Warehouse.ViewModels
                             cell.State = StateEnum.Empty;
 
                         }
-                        catch (Exception ex)
-                        {
-                            MessageBox.Show("仓库位已空");
-                        }
-
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("仓库位已空");
                     }
 
                 }
 
-            });
+            }
+
+            );
+
+           var timer =  new DispatcherTimer();
+            timer.Tick += FlushData;
+            timer.Interval = TimeSpan.FromMilliseconds(500);
+            timer.Start();
+
+        }
+
+        private void FlushData(object? sender, EventArgs e)
+        {
+            foreach (CellDetail cell in _cells.Values)
+            {
+                if (cell.State == StateEnum.Empty || cell.State == StateEnum.EmptyDis)
+                    continue;
+                TimeSpan timeSpan = DateTime.Now - cell.InputTime;
+                cell.Duration = timeSpan.TotalMinutes;
+            }
         }
 
         /// <summary>

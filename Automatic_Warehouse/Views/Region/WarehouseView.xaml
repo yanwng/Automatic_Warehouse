@@ -89,6 +89,7 @@
                             <RowDefinition/>
                             <RowDefinition/>
                             <RowDefinition/>
+                            <RowDefinition/>
                         </Grid.RowDefinitions>
                         
                         <Button Grid.Row="0" Grid.Column="0" Style="{StaticResource buttonStyle}" Command="{Binding AllSelect}" Margin="5,5,5,0">全选</Button>
@@ -97,8 +98,11 @@
                         <Button Grid.Row="1" Grid.Column="1" Style="{StaticResource buttonStyle}" Command="{Binding DisableCell}" Margin="5,5,5,0">禁用</Button>
                         <Button Grid.Row="2" Grid.Column="0" Style="{StaticResource buttonStyle}" Command="{Binding UpdataInputQueue}" Margin="5,5,5,0">入库</Button>
                         <Button Grid.Row="2" Grid.Column="1" Style="{StaticResource buttonStyle}" Command="{Binding UpdataOutQueue}" Margin="5,5,5,0">出库</Button>
-                        <Button Grid.Row="3" Grid.Column="0" Style="{StaticResource buttonStyle}" Command="{Binding UpdataAllowInput}"  Content="{Binding AllowInput,Converter={StaticResource inoutCv},ConverterParameter=0}"></Button>
-                        <Button Grid.Row="3" Grid.Column="1" Style="{StaticResource buttonStyle}" Command="{Binding UpdataAllowOutput}" Content="{Binding AllowOutput,Converter={StaticResource inoutCv},ConverterParameter=1}"></Button>
+
+                        <Button Grid.Row="3" Grid.Column="0" Style="{StaticResource buttonStyle}" Command="{Binding AddMemory}"  Margin="5,5,5,0" >添加记忆</Button>
+                        <Button Grid.Row="3" Grid.Column="1" Style="{StaticResource buttonStyle}" Command="{Binding DeleMemory}"  Margin="5,5,5,0" >删除记忆</Button>
+                        <Button Grid.Row="4" Grid.Column="0" Style="{StaticResource buttonStyle}" Command="{Binding UpdataAllowInput}"  Content="{Binding AllowInput,Converter={StaticResource inoutCv},ConverterParameter=0}"></Button>
+                        <Button Grid.Row="4" Grid.Column="1" Style="{StaticResource buttonStyle}" Command="{Binding UpdataAllowOutput}" Content="{Binding AllowOutput,Converter={StaticResource inoutCv},ConverterParameter=1}"></Button>
                     </Grid>
                 </Border>
                 
@@ -130,8 +134,8 @@
                         <TextBlock Style="{StaticResource blockStyle}" Text="{Binding ClickInfo.InputTime,Converter={StaticResource timeCv}}" Grid.Row="2" Grid.Column="1"/>
                         <TextBlock Style="{StaticResource blockStyle}" Text="{Binding ClickInfo.OutputTime,Converter={StaticResource timeCv}}" Grid.Row="3" Grid.Column="1"/>
                         <TextBlock Style="{StaticResource blockStyle}" Grid.Row="4" Grid.Column="1">
-                             <TextBlock Style="{StaticResource blockStyle}"  Text="{Binding ClickInfo.Duration}" />
-                            <TextBlock Style="{StaticResource blockStyle}"  Text="H" />
+                             <TextBlock Style="{StaticResource blockStyle}"  Text="{Binding ClickInfo.Duration,StringFormat=F2}" />
+                            <TextBlock Style="{StaticResource blockStyle}"  Text="分" />
                         </TextBlock>
 
                     </Grid>

@@ -15,7 +15,9 @@ namespace Automatic_Warehouse.Models
         private StateEnum state;
         public StateEnum State { get { return state; } set { SetProperty(ref state, value); } }
         private DateTime inputTime;
-        public DateTime InputTime { get { return inputTime; } set { SetProperty(ref inputTime, value); } }
+        public DateTime InputTime { get { return inputTime; } 
+            set { 
+                SetProperty(ref inputTime, value); } }
         private DateTime outputTime;
         public DateTime OutputTime { get { return outputTime; } set { SetProperty(ref outputTime, value); } }
         private bool isSelected;

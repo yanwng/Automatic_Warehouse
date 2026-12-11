@@ -51,6 +51,8 @@ namespace Automatic_Warehouse.ViewModels.Region
         public DelegateCommand UpdataOutQueue { get; set; }
         public DelegateCommand UpdataAllowInput { get; set; }
         public DelegateCommand UpdataAllowOutput { get; set; }
+        public DelegateCommand AddMemory { get; set; }
+        public DelegateCommand DeleMemory { get; set; }
 
         #endregion
 
@@ -72,13 +74,15 @@ namespace Automatic_Warehouse.ViewModels.Region
             UpdataOutQueue = new DelegateCommand(UpdataOutQueue_Method);
             UpdataAllowInput = new DelegateCommand(UpdataAllowInput_Method);
             UpdataAllowOutput = new DelegateCommand(UpdataAllowOutput_Method);
+            AddMemory = new DelegateCommand(AddMemory_Method);
+            DeleMemory = new DelegateCommand(DeleMemory_Method);
 
             //初始化
             FunctionInfo = new FuncInfo() { Title = "库位管理", Description = "出入库管理，操作库位状态" };
             _eventAggregator.GetEvent<ClickCellEvent>().Subscribe(UpdataSelectCellDetail_Method, ThreadOption.UIThread);
         }
 
-        
+   
 
         private void UpdataSelectCellDetail_Method(CellDetail cellDetail)
         {
@@ -87,6 +91,45 @@ namespace Automatic_Warehouse.ViewModels.Region
 
         #region 命令执行方法
 
+        private void DeleMemory_Method()
+        {
+            foreach (CellDetail cell in cells.Values.Where(cell => cell.IsSelected == true))
+            {
+                if (cell.State == StateEnum.Full)
+                {
+                    cell.State = StateEnum.Empty;
+                }
+                else if (cell.State == StateEnum.FullDis)
+                {
+                    cell.State = StateEnum.EmptyDis;
+                }
+            }
+            foreach (var cell in cells.Values)
+            {
+                cell.IsSelected = false;
+            }
+        }
+
+        private void AddMemory_Method()
+        {
+            foreach (CellDetail cell in cells.Values.Where(cell => cell.IsSelected == true))
+            {
+                if (cell.State == StateEnum.Empty)
+                {
+                    cell.State = StateEnum.Full;
+                }
+                else if (cell.State == StateEnum.EmptyDis) 
+                {
+                    cell.State = StateEnum.FullDis;
+                }
+                cell.InputTime = new DateTime(0);
+                
+            }
+            foreach (var cell in cells.Values)
+            {
+                cell.IsSelected = false;
+            }
+        }
         private void UpdataAllowOutput_Method()
         {
             AllowOutput = !AllowOutput;
@@ -109,6 +152,10 @@ namespace Automatic_Warehouse.ViewModels.Region
                 }
                 cell.IsSelected = false;
             }
+            foreach (var cell in cells.Values)
+            {
+                cell.IsSelected = false;
+            }
             _eventAggregator.GetEvent<OutQueueEvent>().Publish(OutQueue);
         }
 
@@ -120,6 +167,10 @@ namespace Automatic_Warehouse.ViewModels.Region
                 {
                     InputQueue.Enqueue(cell);
                 }
+                cell.IsSelected = false;
+            }
+            foreach (var cell in cells.Values)
+            {
                 cell.IsSelected = false;
             }
             _eventAggregator.GetEvent<InputQueueEvent>().Publish(InputQueue);
@@ -172,7 +223,12 @@ namespace Automatic_Warehouse.ViewModels.Region
                 {
                     cellDetail.State = StateEnum.Empty;
                 }
+                
             }
+            foreach (var cell in cells.Values)
+                {
+                    cell.IsSelected = false;
+                }
         }
 
         private void DisableCell_Method()
@@ -188,6 +244,11 @@ namespace Automatic_Warehouse.ViewModels.Region
                 {
                     cellDetail.State = StateEnum.FullDis;
                 }
+                
+            }
+            foreach (var cell in cells.Values)
+            {
+                cell.IsSelected = false;
             }
         }
 
