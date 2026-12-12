@@ -24,7 +24,22 @@ namespace Automatic_Warehouse.ViewModels
         public bool AllowInput { get; set; } = false;
         public bool AllowOutput { get; set; } = false;
 
+        private string systemTime;
+
+        public string SystemTime
+        {
+            get { return systemTime; }
+            set { SetProperty(ref systemTime, value); }
+        }
+
+
+
         private Plc _plc;
+
+        private bool plcHeart = false;
+        public bool PlcHeart { get { return plcHeart; } set { SetProperty(ref plcHeart, value); } }
+
+        private bool IsAlive = false;
         private Dictionary<int, CellDetail> _cells;
         public string Title { get; set; } = "自动仓储";
         public string FunctionTitle { get; set; } = "自动仓储";
@@ -106,7 +121,70 @@ namespace Automatic_Warehouse.ViewModels
         /// </summary>
         private void PlcCommunicationInit_Method()
         {
+           //PLC取放料通讯
             Task.Run(async () =>
+            {
+             
+                    SetAndGetCell();
+            }
+
+            );
+
+            //PLC心跳
+            Task.Run(async () => 
+            {
+                int count = 0;
+                while (true)
+                {
+                   await Task.Delay(1000);
+
+                    try
+                    {
+                        _plc.Open(); 
+                    }
+                    catch
+                    {
+                        continue;
+                    }
+
+                    ushort flag = (ushort)_plc.Read("MW300");
+                    if(flag == 99)
+                    {
+                        _plc.Write("MW300",0);
+                        count = 0;
+                        Application.Current.Dispatcher.Invoke(() => { PlcHeart = true; });
+                        if(IsAlive == false)
+                        {
+                            Task.Run(() => { SetAndGetCell(); });
+                            MessageBox.Show("PLC自动重连");
+                        }
+                    }
+                    else
+                    {
+                        count++;
+                    }
+
+                    if (count > 0)
+                    {
+                        Application.Current.Dispatcher.Invoke(() => { PlcHeart = false; });
+                    }
+
+                }
+
+            
+            });
+
+           var timer =  new DispatcherTimer();
+            timer.Tick += FlushData;
+            timer.Interval = TimeSpan.FromMilliseconds(1000);
+            timer.Start();
+
+        }
+
+        private async void SetAndGetCell()
+        {
+            IsAlive = true;
+            try
             {
                 while (true)
                 {
@@ -125,13 +203,14 @@ namespace Automatic_Warehouse.ViewModels
                                 try
                                 {
 
-                                while (true)
-                                {
-                                    emptyPalce = InputQueue.Dequeue();
-                                    if (emptyPalce.State == StateEnum.Empty)
-                                        break;
+                                    while (true)
+                                    {
+                                        emptyPalce = InputQueue.Dequeue();
+                                        if (emptyPalce.State == StateEnum.Empty)
+                                            break;
+                                    }
                                 }
-                                }catch(Exception ex)
+                                catch (Exception ex)
                                 {
                                     continue;
                                 }
@@ -194,23 +273,23 @@ namespace Automatic_Warehouse.ViewModels
                     }
 
                 }
-
+            }catch(Exception ex)
+            {
+                MessageBox.Show(ex.Message);
             }
-
-            );
-
-           var timer =  new DispatcherTimer();
-            timer.Tick += FlushData;
-            timer.Interval = TimeSpan.FromMilliseconds(500);
-            timer.Start();
-
+            finally
+            {
+                IsAlive = false;
+            }
+            
         }
 
         private void FlushData(object? sender, EventArgs e)
         {
+            SystemTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
             foreach (CellDetail cell in _cells.Values)
             {
-                if (cell.State == StateEnum.Empty || cell.State == StateEnum.EmptyDis)
+                if (cell.State == StateEnum.Empty || cell.State == StateEnum.EmptyDis||cell.InputTime.Year<DateTime.Now.Year)
                     continue;
                 TimeSpan timeSpan = DateTime.Now - cell.InputTime;
                 cell.Duration = timeSpan.TotalMinutes;

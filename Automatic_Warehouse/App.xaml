@@ -4,5 +4,10 @@
              xmlns:local="clr-namespace:Automatic_Warehouse"
              xmlns:p="http://prismlibrary.com/"
              >
-   
+    <p:PrismApplication.Resources>
+        <Style TargetType="Control">
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        </Style>
+    </p:PrismApplication.Resources>
+
 </p:PrismApplication>

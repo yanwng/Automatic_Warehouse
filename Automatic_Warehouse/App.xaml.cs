@@ -51,13 +51,13 @@ namespace Automatic_Warehouse
             {
 
                 Plc plc = new Plc(CpuType.S71500, "192.168.10.10", 0, 1);
-                plc.Open();
+                //plc.Open();
                 containerRegistry.RegisterInstance(plc);
             }
             catch (Exception ex) 
             {
                 MessageBox.Show("下位机未就绪");
-                Environment.Exit(0);
+                //Environment.Exit(0);
             }
            
         }
