@@ -7,8 +7,25 @@
              mc:Ignorable="d"
              xmlns:p="http://prismlibrary.com/"
              p:ViewModelLocator.AutoWireViewModel="True"
-             d:DesignHeight="450" d:DesignWidth="800">
+             d:DesignHeight="450" d:DesignWidth="800"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+             >
     <Grid>
-            
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition></ColumnDefinition>
+            <ColumnDefinition></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+        <lvc:PieChart  Grid.Column="0"
+                       Series="{Binding PieSeries}"
+                       Width="400" Height="400" Background="#6D7FAA"
+                        
+                       />
+
+        <lvc:CartesianChart Grid.Column="1" Background="#6D7FAA" Foreground="Black" 
+                             
+                            Series="{Binding InOutSeries}" XAxes="{Binding XAxisSeries}"
+                            YAxes="{Binding YAxisSeries }"
+                            />
+
     </Grid>
 </UserControl>

@@ -79,6 +79,13 @@ namespace Automatic_Warehouse.ViewModels
 
             //初始化
             FunctionInfo = new FuncInfo { Title = "", Description = "" };
+
+            #region 刷新时间和仓库存放货物时长定时器
+            var timer = new DispatcherTimer();
+            timer.Tick += FlushData;
+            timer.Interval = TimeSpan.FromMilliseconds(1000);
+            timer.Start();
+            #endregion
         }
 
         private void UpdataInOutState(bool[] states)
@@ -117,70 +124,73 @@ namespace Automatic_Warehouse.ViewModels
 
 
         /// <summary>
-        /// PLC通讯初始准备
+        /// PLC通讯初始化
         /// </summary>
         private void PlcCommunicationInit_Method()
         {
-           //PLC取放料通讯
+            //PLC取放料通讯
             Task.Run(async () =>
             {
-             
-                    SetAndGetCell();
+
+                SetAndGetCell();
             }
 
             );
 
             //PLC心跳
-            Task.Run(async () => 
+            Task.Run(async () =>
             {
-                int count = 0;
-                while (true)
-                {
-                   await Task.Delay(1000);
-
-                    try
-                    {
-                        _plc.Open(); 
-                    }
-                    catch
-                    {
-                        continue;
-                    }
-
-                    ushort flag = (ushort)_plc.Read("MW300");
-                    if(flag == 99)
-                    {
-                        _plc.Write("MW300",0);
-                        count = 0;
-                        Application.Current.Dispatcher.Invoke(() => { PlcHeart = true; });
-                        if(IsAlive == false)
-                        {
-                            Task.Run(() => { SetAndGetCell(); });
-                            MessageBox.Show("PLC自动重连");
-                        }
-                    }
-                    else
-                    {
-                        count++;
-                    }
-
-                    if (count > 0)
-                    {
-                        Application.Current.Dispatcher.Invoke(() => { PlcHeart = false; });
-                    }
-
-                }
-
-            
+                PlcHeartMethod();
             });
 
-           var timer =  new DispatcherTimer();
-            timer.Tick += FlushData;
-            timer.Interval = TimeSpan.FromMilliseconds(1000);
-            timer.Start();
+            
 
         }
 
+        private async void PlcHeartMethod()
+        {
+            int count = 0;
+            while (true)
+            {
+                await Task.Delay(1000);
+
+                try
+                {
+                    _plc.Open();
+                }
+                catch
+                {
+                    continue;
+                }
+
+                ushort flag = (ushort)_plc.Read("MW300");
+                if (flag == 99)
+                {
+                    _plc.Write("MW300", 0);
+                    count = 0;
+                    Application.Current.Dispatcher.Invoke(() => { PlcHeart = true; });
+                    if (IsAlive == false)
+                    {
+                        Task.Run(() => { SetAndGetCell(); });
+                        //MessageBox.Show("PLC已重连");
+                    }
+                }
+                else
+                {
+                    count++;
+                }
+
+                if (count > 0)
+                {
+                    Application.Current.Dispatcher.Invoke(() => { PlcHeart = false; });
+                }
+
+            }
+        }
+
+        /// <summary>
+        /// 取放物品通信
+        /// </summary>
         private async void SetAndGetCell()
         {
             IsAlive = true;
@@ -217,7 +227,7 @@ namespace Automatic_Warehouse.ViewModels
                             }
                             else
                             {
-                                emptyPalce = _cells.Values.First(cell => cell.State == StateEnum.Empty);
+                                emptyPalce = _cells.Values.OrderBy(cell=>cell.InputTime).First(cell => cell.State == StateEnum.Empty);
                             }
 
                             _plc.Write("MD32", emptyPalce.SerialName);
@@ -225,10 +235,12 @@ namespace Automatic_Warehouse.ViewModels
                             _cells.TryGetValue(emptyPalce.SerialName, out CellDetail cell);
                             cell.State = StateEnum.Full;
                             cell.InputTime = DateTime.Now;
+
+                            _eventAggregator.GetEvent<UpdataStatisticalEvent>().Publish(1);
                         }
                         catch (Exception ex)
                         {
-                            MessageBox.Show("仓库位已满");
+                            //MessageBox.Show("仓库位已满");
                         }
 
                     }
@@ -264,24 +276,25 @@ namespace Automatic_Warehouse.ViewModels
                             _plc.Write("M30.1", false);
                             _cells.TryGetValue(fullPalce.SerialName, out CellDetail cell);
                             cell.State = StateEnum.Empty;
-
+                            _eventAggregator.GetEvent<UpdataStatisticalEvent>().Publish(-1);
                         }
                     }
                     catch (Exception ex)
                     {
-                        MessageBox.Show("仓库位已空");
+                        //MessageBox.Show("仓库位已空");
                     }
 
                 }
-            }catch(Exception ex)
+            }
+            catch (Exception ex)
             {
-                MessageBox.Show(ex.Message);
+                //MessageBox.Show(ex.Message);
             }
             finally
             {
                 IsAlive = false;
             }
-            
+
         }
 
         private void FlushData(object? sender, EventArgs e)
@@ -289,7 +302,7 @@ namespace Automatic_Warehouse.ViewModels
             SystemTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
             foreach (CellDetail cell in _cells.Values)
             {
-                if (cell.State == StateEnum.Empty || cell.State == StateEnum.EmptyDis||cell.InputTime.Year<DateTime.Now.Year)
+                if (cell.State == StateEnum.Empty || cell.State == StateEnum.EmptyDis || cell.InputTime.Year < DateTime.Now.Year)
                     continue;
                 TimeSpan timeSpan = DateTime.Now - cell.InputTime;
                 cell.Duration = timeSpan.TotalMinutes;

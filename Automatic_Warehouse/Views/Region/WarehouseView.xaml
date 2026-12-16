@@ -134,7 +134,7 @@
                         <TextBlock Style="{StaticResource blockStyle}" Text="{Binding ClickInfo.InputTime,Converter={StaticResource timeCv}}" Grid.Row="2" Grid.Column="1"/>
                         <TextBlock Style="{StaticResource blockStyle}" Text="{Binding ClickInfo.OutputTime,Converter={StaticResource timeCv}}" Grid.Row="3" Grid.Column="1"/>
                         <TextBlock Style="{StaticResource blockStyle}" Grid.Row="4" Grid.Column="1">
-                             <TextBlock Style="{StaticResource blockStyle}"  Text="{Binding ClickInfo.Duration,StringFormat=F2}" />
+                             <TextBlock Style="{StaticResource blockStyle}"  Text="{Binding ClickInfo.Duration,StringFormat=F1}" />
                             <TextBlock Style="{StaticResource blockStyle}"  Text="分" />
                         </TextBlock>
 
