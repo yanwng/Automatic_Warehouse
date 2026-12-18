@@ -15,6 +15,9 @@ namespace Automatic_Warehouse.ViewModels.Region
         #region 字段属性
         private IEventAggregator _eventAggregator;
 
+        public Config AppConfig { get; set; }
+
+
         public FuncInfo FunctionInfo { get; set; }
 
         #endregion
@@ -23,10 +26,11 @@ namespace Automatic_Warehouse.ViewModels.Region
         #endregion
 
 
-        public SettingsViewModel(IEventAggregator eventAggregator)
+        public SettingsViewModel(IEventAggregator eventAggregator ,Config config)
         {
             //依赖注入
             _eventAggregator = eventAggregator;
+            AppConfig = config;
 
             //初始化
             FunctionInfo = new FuncInfo() { Title = "设置", Description = "工艺参数与常用设置项" };
@@ -34,7 +38,7 @@ namespace Automatic_Warehouse.ViewModels.Region
 
         public bool IsNavigationTarget(NavigationContext navigationContext)
         {
-            return true;
+            return false;
         }
 
         public void OnNavigatedFrom(NavigationContext navigationContext)

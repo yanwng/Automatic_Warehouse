@@ -35,6 +35,8 @@ namespace Automatic_Warehouse.ViewModels
 
 
         private Plc _plc;
+        public Config AppConfig { get; set; }
+
 
         private bool plcHeart = false;
         public bool PlcHeart { get { return plcHeart; } set { SetProperty(ref plcHeart, value); } }
@@ -59,13 +61,16 @@ namespace Automatic_Warehouse.ViewModels
         #endregion
 
 
-        public MainViewModel(IRegionManager regionManager, IEventAggregator eventAggregator, Plc plc, Dictionary<int, CellDetail> cells)
+        public MainViewModel(IRegionManager regionManager, IEventAggregator eventAggregator, 
+            Config config,
+            Plc plc, Dictionary<int, CellDetail> cells)
         {
             //依赖注入
             _regionManager = regionManager;
             _eventAggregator = eventAggregator;
             _plc = plc;
             _cells = cells;
+            AppConfig = config;
 
             //命令初始化
             Navigate = new DelegateCommand<string>(Navigate_Method);
@@ -180,7 +185,7 @@ namespace Automatic_Warehouse.ViewModels
                     count++;
                 }
 
-                if (count > 0)
+                if (count != 0)
                 {
                     Application.Current.Dispatcher.Invoke(() => { PlcHeart = false; });
                 }
@@ -246,7 +251,7 @@ namespace Automatic_Warehouse.ViewModels
                     }
                     try
                     {
-                        if (isNeedGetPlace && AllowOutput && _cells.Values.Where(cell => cell.State == StateEnum.Full).Count() > 0)
+                        if (isNeedGetPlace && AllowOutput && _cells.Values.Where(cell => cell.State == StateEnum.Full&&cell.Duration>AppConfig.InCellDuration).Count() > 0)
                         {
 
                             CellDetail fullPalce;
@@ -270,7 +275,7 @@ namespace Automatic_Warehouse.ViewModels
                             else
                             {
 
-                                fullPalce = _cells.Values.OrderBy(cell => cell.InputTime).First(cell => cell.State == StateEnum.Full);
+                                fullPalce = _cells.Values.OrderBy(cell => cell.InputTime).First(cell=>cell.State == StateEnum.Full && cell.Duration > AppConfig.InCellDuration);
                             }
                             _plc.Write("MD36", fullPalce.SerialName);
                             _plc.Write("M30.1", false);

@@ -45,6 +45,7 @@ namespace Automatic_Warehouse
 
             //注册实体对象
             containerRegistry.RegisterInstance(cells);
+            containerRegistry.RegisterInstance(new Config { InCellDuration = 0 });
 
             //注册PLC通讯
             try
