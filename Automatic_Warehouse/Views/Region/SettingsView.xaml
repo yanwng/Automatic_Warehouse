@@ -54,5 +54,20 @@
         <TextBlock  Grid.Row="0" Grid.Column="2" Text="分" />
 
 
+        <TextBlock Grid.Row="1" Text="扫描周期" />
+        <TextBox Grid.Row="1" Grid.Column="1">
+            <TextBox.Text>
+                <Binding Path="AppConfig.ScanInterval"
+                  UpdateSourceTrigger="PropertyChanged"
+                  NotifyOnValidationError="True"
+                  >
+                    <Binding.ValidationRules>
+                        <vr:DurationValidationRule MinValue="20" MaxValue="10000"/>
+                    </Binding.ValidationRules>
+                </Binding>
+            </TextBox.Text>
+        </TextBox>
+        <TextBlock  Grid.Row="1" Grid.Column="2" Text="MS" />
+
     </Grid>
 </UserControl>

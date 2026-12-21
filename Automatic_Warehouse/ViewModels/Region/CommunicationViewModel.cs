@@ -23,6 +23,7 @@ namespace Automatic_Warehouse.ViewModels.Region
 
         private Plc _plc;
 
+        private Config AppConfig { get; set; }
         public ObservableCollection<SinglePoint> SinglePoints { get; set; } = new ObservableCollection<SinglePoint>();
 
         string[] names = new string[20];
@@ -33,8 +34,9 @@ namespace Automatic_Warehouse.ViewModels.Region
         #endregion
 
 
-        public CommunicationViewModel(IEventAggregator eventAggregator, Plc plc)
+        public CommunicationViewModel(IEventAggregator eventAggregator, Plc plc,Config config)
         {
+            AppConfig = config;
             names[0] = "进料口有料感应";
             names[1] = "进料口到位感应";
             names[2] = "挪移机构左移到位感应";
@@ -84,7 +86,7 @@ namespace Automatic_Warehouse.ViewModels.Region
             {
                 while (true)
                 {
-                    await Task.Delay(200);
+                    await Task.Delay(AppConfig.ScanInterval);
                     try
                     {
 

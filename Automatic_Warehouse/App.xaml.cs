@@ -10,9 +10,11 @@ using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
+using System.IO;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls.Primitives;
+using System.Xml.Serialization;
 
 namespace Automatic_Warehouse
 {
@@ -45,7 +47,28 @@ namespace Automatic_Warehouse
 
             //注册实体对象
             containerRegistry.RegisterInstance(cells);
-            containerRegistry.RegisterInstance(new Config { InCellDuration = 0 });
+            Config config;
+            XmlSerializer serializer = new XmlSerializer(typeof(Config));
+            if (File.Exists("config.xml"))
+            {
+                try
+                {
+
+                config = (Config)serializer.Deserialize(new FileStream("config.xml",FileMode.Open));
+                }
+                catch
+                {
+                    MessageBox.Show("配置文件数据错误", "加载错误", MessageBoxButton.OK, MessageBoxImage.Error);
+                    Environment.Exit(0);
+                    return;
+                }
+            }
+            else
+            {
+                config = new Config { InCellDuration = 0, ScanInterval = 20 };
+                serializer.Serialize(new FileStream("config.xml", FileMode.Create), config);
+            }
+            containerRegistry.RegisterInstance(config);
 
             //注册PLC通讯
             try

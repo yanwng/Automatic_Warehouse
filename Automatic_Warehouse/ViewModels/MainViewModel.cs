@@ -203,7 +203,7 @@ namespace Automatic_Warehouse.ViewModels
             {
                 while (true)
                 {
-                    await Task.Delay(200);
+                    await Task.Delay(AppConfig.ScanInterval);
                     bool isNeedSetPlace = (bool)_plc.Read("M30.0");
                     bool isNeedGetPlace = (bool)_plc.Read("M30.1");
 
